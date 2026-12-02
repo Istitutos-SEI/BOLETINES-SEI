@@ -173,7 +173,9 @@ button.is-loading:disabled{cursor:progress}
 /* Ventana "Coordinadores": como la de Programas, con el número al lado del nombre. */
 .coords-box{width:min(620px,100%)}
 #coordinators-list{max-height:28vh}
-.program-row.coord-row{grid-template-columns:1fr 130px auto 34px}
+.program-row.coord-row{grid-template-columns:1fr 120px 120px auto 34px}
+.coords-box{width:min(720px,100%)}
+.coord-row select{border:1px solid #cbd5e1;border-radius:7px;padding:7px 6px;font:inherit;background:#fff}
 .program-config input:disabled{background:#f1f5f9;color:var(--muted)}
 /* min-width:0: sin esto, una tabla final ancha ensanchaba toda la columna derecha (y la página) en vez de usar su propio scroll, cortando el borde derecho de las secciones. */
 .grid>div{min-width:0}
@@ -489,7 +491,7 @@ button:not(.primary):not(.green) .zip-spinner{border-color:#1f344733;border-top-
 </div>
 <div id="stakes-modal" class="modal" aria-labelledby="stakes-title" onclick="if(event.target===this)closeStakesModal()"><div class="modal-box stakes-box"><button type="button" class="modal-close" aria-label="Cerrar" title="Cerrar (Esc)" onclick="closeStakesModal()">×</button><h2 id="stakes-title">Estacas</h2><div class="muted">Estas estacas aparecen en el desplegable "Estacas Asignadas" de Seminarios e Institutos. Los cambios se guardan en este navegador.</div><div id="stakes-list" class="stakes-list"></div><div class="actions"><button onclick="addStake()">+ Agregar estaca</button><button class="primary" onclick="closeStakesModal()">Listo</button></div></div></div>
 <div id="programs-modal" class="modal" aria-labelledby="programs-title" onclick="if(event.target===this)closeProgramsModal()"><div class="modal-box stakes-box"><button type="button" class="modal-close" aria-label="Cerrar" title="Cerrar (Esc)" onclick="closeProgramsModal()">×</button><h2 id="programs-title">Programas</h2><div class="muted">Estos programas aparecen en el desplegable "Nombre del Programa" de Seminarios e Institutos. Los cambios se guardan en este navegador.</div><div id="programs-list" class="stakes-list"></div><div class="actions"><button onclick="addProgram()">+ Agregar programa</button></div><div id="program-stakes" class="program-stakes"></div><div class="actions"><button class="primary" onclick="closeProgramsModal()">Listo</button></div></div></div>
-<div id="coordinators-modal" class="modal" aria-labelledby="coordinators-title" onclick="if(event.target===this)closeCoordinatorsModal()"><div class="modal-box coords-box"><button type="button" class="modal-close" aria-label="Cerrar" title="Cerrar (Esc)" onclick="closeCoordinatorsModal()">×</button><h2 id="coordinators-title">Coordinadores</h2><div class="muted">Cada coordinador con su número y los programas a su cargo. Aparecen en el desplegable "Coordinador" de Seminarios e Institutos; al elegir uno, su número se llena solo. Los cambios se guardan en este navegador.</div><div id="coordinators-list" class="stakes-list"></div><div class="actions"><button onclick="addCoordinator()">+ Agregar coordinador</button></div><div id="coordinator-programs" class="program-stakes"></div><div class="actions"><button class="primary" onclick="closeCoordinatorsModal()">Listo</button></div></div></div>
+<div id="coordinators-modal" class="modal" aria-labelledby="coordinators-title" onclick="if(event.target===this)closeCoordinatorsModal()"><div class="modal-box coords-box"><button type="button" class="modal-close" aria-label="Cerrar" title="Cerrar (Esc)" onclick="closeCoordinatorsModal()">×</button><h2 id="coordinators-title">Coordinadores y directores</h2><div class="muted">Cada coordinador o director con su cargo, su número y los programas a su cargo. El cargo es el que aparece en la firma del boletín. Aparecen en el desplegable "Coordinador" de Seminarios e Institutos; al elegir uno, su número se llena solo. Los cambios se guardan en este navegador.</div><div id="coordinators-list" class="stakes-list"></div><div class="actions"><button onclick="addCoordinator()">+ Agregar coordinador</button></div><div id="coordinator-programs" class="program-stakes"></div><div class="actions"><button class="primary" onclick="closeCoordinatorsModal()">Listo</button></div></div></div>
 <div id="wards-modal" class="modal" aria-labelledby="wards-title" onclick="if(event.target===this)closeWardsModal()"><div class="modal-box stakes-box"><button type="button" class="modal-close" aria-label="Cerrar" title="Cerrar (Esc)" onclick="closeWardsModal()">×</button><h2 class="wards-head" id="wards-title">Barrios de la estaca <select id="wards-stake" onchange="onWardsModalStakeChange()"></select></h2><div class="muted">Estos barrios aparecen en el desplegable "Barrio" de Seminarios cuando esta estaca está elegida en "Estacas Asignadas". Los cambios se guardan en este navegador.</div><div id="wards-list" class="stakes-list"></div><div class="actions"><button id="wards-add" onclick="addWard()">+ Agregar barrio</button><button class="primary" onclick="closeWardsModal()">Listo</button></div></div></div>
 <div id="student-modal" class="modal" aria-label="Boletín del alumno" onclick="if(event.target===this)closeStudentReport()"><div class="modal-box"><button type="button" class="modal-close" aria-label="Cerrar" title="Cerrar (Esc)" onclick="closeStudentReport()">×</button><div id="student-nav" class="student-nav" hidden><button type="button" id="student-prev" onclick="studentStep(-1)" aria-label="Boletín anterior" title="Boletín anterior (←)"><i class="ico ico-left"></i><span class="nav-label">Anterior</span></button><span id="student-pos" class="student-pos" aria-live="polite"></span><button type="button" id="student-next" onclick="studentStep(1)" aria-label="Boletín siguiente" title="Boletín siguiente (→)"><span class="nav-label">Siguiente</span><i class="ico ico-right"></i></button></div><div id="student-modal-content"></div><div class="actions" style="justify-content:center"><button id="class-bulletin-download" class="primary" onclick="downloadStudentJPEG()"><i class="ico ico-download"></i>Descargar boletín JPEG</button><button id="graduation-bulletin-download" class="primary" style="display:none" onclick="downloadGraduationStudentJPEG()"><i class="ico ico-download"></i>Descargar boletín JPEG</button><button id="graduation-bulletin-print" style="display:none" onclick="printGraduationStudent()"><i class="ico ico-print"></i>Imprimir / PDF</button></div></div></div>
 <!-- Avisos flotantes (ver toast()). Solo visuales: los recuadros de estado ya anuncian el mensaje a los lectores de pantalla. -->
@@ -1017,8 +1019,8 @@ function pageHTML(key){
      <label>Nombre del Programa:<span class="stake-pick"><select id="${key}-program" onchange="onProgramChange('${key}')"></select><button type="button" class="stake-add" title="Agregar o editar programas y sus estacas" onclick="openProgramsModal('${key}')">${ADD_ICON}</button></span></label>
      <label>Estacas Asignadas:<span class="stake-pick"><select id="${key}-stakes" class="hl-red"></select><button type="button" class="stake-add" title="Agregar o editar estacas" onclick="openStakesModal()">${ADD_ICON}</button></span></label>
      ${key==="seminarios"?`<label class="span-2">Curso:<input id="${key}-course" placeholder="Curso del año"></label>`:""}
-     <label>Coordinador:<span class="stake-pick"><select id="${key}-coordinator" onchange="onCoordinatorChange('${key}')"></select><button type="button" class="stake-add" title="Agregar o editar coordinadores, sus números y sus programas" onclick="openCoordinatorsModal('${key}')">${ADD_ICON}</button></span></label>
-     <label>Nro. del Coordinador:<input id="${key}-phone" placeholder="Elige un coordinador" title="Número del coordinador elegido: si lo cambias aquí, se guarda en ese coordinador" oninput="onPhoneInput('${key}')"></label>
+     <label>Coordinador / Director:<span class="stake-pick"><select id="${key}-coordinator" onchange="onCoordinatorChange('${key}')"></select><button type="button" class="stake-add" title="Agregar o editar coordinadores y directores, su cargo, sus números y sus programas" onclick="openCoordinatorsModal('${key}')">${ADD_ICON}</button></span></label>
+     <label><span id="${key}-phone-label">Nro. del Coordinador:</span><input id="${key}-phone" placeholder="Elige un coordinador" title="Número del coordinador elegido: si lo cambias aquí, se guarda en ese coordinador" oninput="onPhoneInput('${key}')"></label>
     </div>
     <div class="actions"><button class="green" onclick="saveProgramAndBackup('${key}')" title="Guarda y descarga un respaldo (.json) de toda tu configuración"><i class="ico ico-save"></i>Guardar datos del programa</button><button type="button" onclick="$('${key}-backup-file').click()" title="Recupera toda la configuración desde un respaldo descargado antes"><i class="ico ico-upload"></i>Importar respaldo</button><input type="file" id="${key}-backup-file" accept=".json,application/json" hidden onchange="importBoletinesBackup(this)"></div>
     <div class="muted backup-note">Al guardar se descarga un <b>respaldo</b> con todo lo configurado (coordinadores, programas, estacas, barrios, cursos, textos, KPI, períodos, feriados y columnas). Si llega una versión nueva de Boletines, usa <b>Importar respaldo</b> para no empezar de cero.</div>
@@ -3294,7 +3296,7 @@ function currentProgramConfig(tab){
  // Nombre del programa, coordinador y número salen de lo elegido en los desplegables (es lo que se imprime en el boletín).
  p.name=clean(programById(p.programId)?.name);
  let coord=coordinatorById(p.coordinatorId);
- p.coordinator=clean(coord?.name);p.phone=clean(coord?.phone);
+ p.coordinator=clean(coord?.name);p.phone=clean(coord?.phone);p.role=coordinatorRole(coord);
  return p;
 }
 function saveProgramConfig(tab,showStatus=true){
@@ -3494,20 +3496,22 @@ function coordinatorList(){
      }
    }
    let missingId=saved.some(c=>!c?.id);
-   coordinatorList.cache=saved.map(c=>({id:String(c?.id||newId("c")),name:String(c?.name??""),phone:String(c?.phone??""),programs:Array.isArray(c?.programs)?c.programs.map(String):[]}));
+   coordinatorList.cache=saved.map(c=>({id:String(c?.id||newId("c")),name:String(c?.name??""),phone:String(c?.phone??""),role:c?.role==="Director"?"Director":"Coordinador",programs:Array.isArray(c?.programs)?c.programs.map(String):[]}));
    if(missingId)saveCoordinatorList();
  }
  return coordinatorList.cache;
 }
 function saveCoordinatorList(){try{localStorage.setItem("coordinators-list",JSON.stringify(coordinatorList()))}catch{}}
 function coordinatorById(id){return id?coordinatorList().find(c=>c.id===id)||null:null}
+// Cargo de la persona: "Coordinador" (por defecto) o "Director". Cambia la etiqueta del número y la firma del boletín.
+function coordinatorRole(coord){return coord?.role==="Director"?"Director":"Coordinador"}
 function renderCoordinatorSelects(){
  for(const tab of ["seminarios","institutos"]){
    let sel=$(tab+"-coordinator");if(!sel)continue;
    let value=sel.value;
    // Igual que con los programas: el elegido se conserva aunque se le borre el nombre mientras se edita.
    let list=coordinatorList().filter(c=>clean(c.name)||c.id===value);
-   sel.innerHTML=`<option value="">(Sin coordinador)</option>`+list.map(c=>`<option value="${esc(c.id)}">${esc(clean(c.name)||"(sin nombre)")}</option>`).join("");
+   sel.innerHTML=`<option value="">(Sin coordinador)</option>`+list.map(c=>`<option value="${esc(c.id)}">${esc(clean(c.name)||"(sin nombre)")}${coordinatorRole(c)==="Director"?" (Director)":""}</option>`).join("");
    sel.value=list.some(c=>c.id===value)?value:"";
  }
 }
@@ -3516,6 +3520,7 @@ function renderPhone(tab){
  let input=$(tab+"-phone");if(!input)return;
  let coord=coordinatorById($(tab+"-coordinator")?.value);
  input.value=coord?coord.phone:"";input.disabled=!coord;
+ let label=$(tab+"-phone-label");if(label)label.textContent=`Nro. del ${coordinatorRole(coord)}:`;
 }
 // Al cambiar de coordinador cambian su número y los programas disponibles (y en cadena, las estacas y los barrios).
 function onCoordinatorChange(tab){
@@ -3554,6 +3559,10 @@ function renderCoordinatorsModalList(){
    let phone=document.createElement("input");phone.value=coord.phone;phone.placeholder="Número";phone.inputMode="tel";
    phone.onfocus=select;
    phone.oninput=()=>{coord.phone=phone.value;saveCoordinatorList();refreshCoordinators()};
+   let role=document.createElement("select");role.title="Cargo: así aparece en la firma del boletín";
+   role.innerHTML='<option value="Coordinador">Coordinador</option><option value="Director">Director</option>';
+   role.value=coordinatorRole(coord);role.onfocus=select;
+   role.onchange=()=>{coord.role=role.value;saveCoordinatorList();refreshCoordinators();for(const t of ["seminarios","institutos"])saveProgramConfig(t,false);refreshOpenBulletin()};
    let count=coord.programs.filter(id=>all.some(p=>p.id===id&&clean(p.name))).length;
    let pick=document.createElement("button");pick.type="button";pick.textContent=`Programas (${count})`;pick.title="Ver y anexar los programas de este coordinador";
    pick.onclick=()=>{openCoordinatorsModal.coordinator=coord.id;renderCoordinatorsModalList();renderCoordinatorPrograms()};
@@ -3564,7 +3573,7 @@ function renderCoordinatorsModalList(){
      if(openCoordinatorsModal.coordinator===coord.id)openCoordinatorsModal.coordinator=list[0]?.id||"";
      refreshCoordinators();renderCoordinatorsModalList();renderCoordinatorPrograms();
    };
-   row.append(name,phone,pick,del);box.appendChild(row);
+   row.append(name,role,phone,pick,del);box.appendChild(row);
  });
 }
 function renderCoordinatorPrograms(){
@@ -3609,7 +3618,7 @@ function openCoordinatorsModal(tab){
 }
 function closeCoordinatorsModal(){$("coordinators-modal").classList.remove("open")}
 function addCoordinator(){
- let coord={id:newId("c"),name:"",phone:"",programs:[]};
+ let coord={id:newId("c"),name:"",phone:"",role:"Coordinador",programs:[]};
  coordinatorList().push(coord);saveCoordinatorList();openCoordinatorsModal.coordinator=coord.id;
  renderCoordinatorsModalList();renderCoordinatorPrograms();
  let last=$("coordinators-list").lastElementChild?.querySelector("input");if(last)last.focus();
@@ -3773,7 +3782,7 @@ function bulletinData(tab,i){
   attendance,absences:adj?String(adj.absences):absentCol>=0?clean(row[absentCol]):'',
   pct:fieldValue('asistencia'),reading:fieldValue('lectura'),tasks:fieldValue('comp'),
   program:clean(cfg.name)||(tab==='seminarios'?'Seminario':'Instituto'),
-  coordinator:clean(cfg.coordinator),phone:clean(cfg.phone),course:clean($(tab+'-course')?.value)
+  coordinator:clean(cfg.coordinator),role:cfg.role==="Director"?"Director":"Coordinador",phone:clean(cfg.phone),course:clean($(tab+'-course')?.value)
  };
 }
 /*
@@ -3808,7 +3817,7 @@ function bulletinMarkup(tab,i){
  let metaAndCourse=extra.length
    ?`<table class="bulletin-meta"><thead><tr>${cells.map(([h])=>`<th>${h}</th>`).join('')}</tr></thead><tbody><tr>${cells.map(([,v])=>`<td>${esc(v)}</td>`).join('')}</tr></tbody></table>${course}`
    :hasYear?`<div class="bulletin-course-row">${course}<div class="bulletin-year"><span>${yearLabel}</span><b>${esc(d.year)}</b></div></div>`:course;
- return `<article class="student-bulletin"><div class="bulletin-brand">${esc(t.brand)}</div><div class="bulletin-program">${esc(d.program)}</div><div class="bulletin-org">${esc(t.org)}</div><div class="bulletin-title">${esc(t.title)}</div><div class="bulletin-date">${esc(clean(t.datePrefix)?t.datePrefix+' ':'')}${esc(month)}</div><div class="bulletin-student">${esc(removeRepeatedNameParts(d.name))}</div>${metaAndCourse}<table class="bulletin-stats"><thead><tr><th>Asistencias</th><th>Faltas</th><th>% Asistencia</th><th>Lectura al día</th><th>Tareas por recuperar</th></tr></thead><tbody><tr><td>${esc(d.attendance)}</td><td>${esc(d.absences)}</td><td>${esc(d.pct)}</td><td>${esc(d.reading)}</td><td>${esc(taskValue)}</td></tr></tbody></table><div class="bulletin-message">${intro}<p><b><u>Asistencia actual:</u></b> ${attendanceMessage}${section(t.readingLabel,t.readingText)}${section(t.evalLabel,t.evalText)}</p></div><div class="bulletin-signature">Cordialmente,<br><b>${esc(d.coordinator)}</b><br>Coordinador Seminarios e Institutos<br>${esc(d.program)} | Celular: ${esc(d.phone)}</div></article>`;
+ return `<article class="student-bulletin"><div class="bulletin-brand">${esc(t.brand)}</div><div class="bulletin-program">${esc(d.program)}</div><div class="bulletin-org">${esc(t.org)}</div><div class="bulletin-title">${esc(t.title)}</div><div class="bulletin-date">${esc(clean(t.datePrefix)?t.datePrefix+' ':'')}${esc(month)}</div><div class="bulletin-student">${esc(removeRepeatedNameParts(d.name))}</div>${metaAndCourse}<table class="bulletin-stats"><thead><tr><th>Asistencias</th><th>Faltas</th><th>% Asistencia</th><th>Lectura al día</th><th>Tareas por recuperar</th></tr></thead><tbody><tr><td>${esc(d.attendance)}</td><td>${esc(d.absences)}</td><td>${esc(d.pct)}</td><td>${esc(d.reading)}</td><td>${esc(taskValue)}</td></tr></tbody></table><div class="bulletin-message">${intro}<p><b><u>Asistencia actual:</u></b> ${attendanceMessage}${section(t.readingLabel,t.readingText)}${section(t.evalLabel,t.evalText)}</p></div><div class="bulletin-signature">Cordialmente,<br><b>${esc(d.coordinator)}</b><br>${esc(d.role)} Seminarios e Institutos<br>${esc(d.program)} | Celular: ${esc(d.phone)}</div></article>`;
 }
 // Boletín abierto en la ventana: {tab, i} o null.
 let activeStudent=null;
